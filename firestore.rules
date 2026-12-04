@@ -1,0 +1,88 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Check whether a user is signed in
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // Check whether a user owns a document
+    function isOwner(userId) {
+      return signedIn() && request.auth.uid == userId;
+    }
+
+    // Student profiles
+    match /students/{userId} {
+      allow read: if signedIn();
+
+      allow create: if isOwner(userId)
+        && request.resource.data.uid == request.auth.uid;
+
+      allow update: if isOwner(userId)
+        && request.resource.data.uid == resource.data.uid;
+
+      allow delete: if isOwner(userId);
+
+      // Personal class schedules
+      match /schedule/{scheduleId} {
+        allow read, create, update, delete: if isOwner(userId);
+      }
+    }
+
+    // Announcements
+    match /announcements/{announcementId} {
+      allow read: if signedIn();
+
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.title is string
+        && request.resource.data.body is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 150
+        && request.resource.data.body.size() <= 3000;
+
+      allow update, delete: if signedIn()
+        && resource.data.uid == request.auth.uid;
+    }
+
+    // Quiz scores
+    match /scores/{scoreId} {
+      allow read: if signedIn();
+
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.score is int
+        && request.resource.data.total is int
+        && request.resource.data.percentage is int
+        && request.resource.data.score >= 0
+        && request.resource.data.total > 0
+        && request.resource.data.score <= request.resource.data.total
+        && request.resource.data.percentage >= 0
+        && request.resource.data.percentage <= 100;
+
+      allow update, delete: if false;
+    }
+
+    // Shared learning resources
+    match /resources/{resourceId} {
+      allow read: if signedIn();
+
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.title is string
+        && request.resource.data.fileName is string
+        && request.resource.data.filePath is string
+        && request.resource.data.downloadURL is string;
+
+      allow update, delete: if signedIn()
+        && resource.data.uid == request.auth.uid;
+    }
+
+    // Deny access to everything not explicitly allowed
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

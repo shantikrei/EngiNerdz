@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#a71924" />
+  <title>EngiNerdz | Engineering Student Hub</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="icon" type="image/png" href="images/enginerdz-logo.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+  <!-- WELCOME / GOOGLE SIGN-IN SCREEN -->
+  <section id="authScreen" class="auth-screen">
+    <span class="auth-glow auth-glow-one"></span>
+    <span class="auth-glow auth-glow-two"></span>
+    <div class="auth-content">
+      <img class="auth-logo" src="images/enginerdz-logo.png" alt="COEN Engineering / EngiNerdz logo">
+      <p class="auth-kicker">ENGINEERING STUDENT HUB</p>
+      <h1>Welcome, Fellow <span>Engineer!</span></h1>
+      <p class="auth-intro">Learn, connect, and grow with your engineering community. Sign in to continue to EngiNerdz.</p>
+      <div class="auth-card">
+        <p class="auth-card-kicker">YOUR ENGINEERING COMMUNITY</p>
+        <h2>Welcome to EngiNerdz</h2>
+        <p class="auth-card-copy">Use your Google account to access your student dashboard.</p>
+        <button id="signInBtn" class="google-signin-btn" type="button">
+          <span class="google-g" aria-hidden="true">G</span>
+          Continue with Google
+        </button>
+        <p class="auth-note">First time here? You'll complete your student profile after signing in.</p>
+      </div>
+      <p class="auth-footer">LEARN · CONNECT · ENGINEER</p>
+    </div>
+  </section>
+
+  <!-- FIRST-TIME STUDENT REGISTRATION -->
+  <section id="registrationScreen" class="registration-screen hidden">
+    <span class="auth-glow auth-glow-one"></span>
+    <span class="auth-glow auth-glow-two"></span>
+    <div class="registration-card">
+      <img class="registration-logo" src="images/enginerdz-logo.png" alt="EngiNerdz logo">
+      <p class="auth-kicker">STUDENT REGISTRATION</p>
+      <h1>Complete Your Profile</h1>
+      <p class="registration-intro">Tell us a little about yourself before entering the EngiNerdz student hub.</p>
+      <div class="signed-in-user">
+        <img id="registrationPhoto" class="registration-avatar hidden" alt="Google profile photo">
+        <div>
+          <strong id="registrationGoogleName">Google account connected</strong>
+          <span id="registrationGoogleEmail"></span>
+        </div>
+      </div>
+      <form id="registrationForm" class="registration-form">
+        <label for="registrationName">Full name</label>
+        <input id="registrationName" type="text" placeholder="Enter your full name" autocomplete="name" required>
+        <label for="registrationCourse">Engineering course</label>
+        <select id="registrationCourse" required>
+          <option value="">Select your course</option>
+          <option>BS Industrial Engineering</option>
+          <option>BS Computer Engineering</option>
+          <option>BS Electrical Engineering</option>
+          <option>BS Mechanical Engineering</option>
+          <option>BS Civil Engineering</option>
+          <option>Other Engineering Course</option>
+        </select>
+        <label for="registrationSection">Section</label>
+        <input id="registrationSection" type="text" placeholder="e.g. BSIE 1B" required>
+        <button id="completeRegistrationBtn" class="google-signin-btn registration-submit" type="submit">Complete Registration</button>
+      </form>
+      <button id="registrationSignOutBtn" class="back-signout-btn" type="button">Use a different Google account</button>
+    </div>
+  </section>
+  <header class="topbar">
+    <a class="brand" href="#">
+      <img class="brand-logo" src="images/enginerdz-logo.png" alt="EngiNerdz logo" />
+      <span>EngiNerdz</span>
+    </a>
+
+    <div class="header-right">
+      <span id="userName">Welcome, Engineer!</span>
+      <button id="signOutBtn" class="btn btn-outline hidden">Sign Out</button>
+    </div>
+  </header>
+
+  <div class="app-layout hidden">
+    <aside class="sidebar">
+      <p class="sidebar-label">MENU</p>
+
+      <button class="nav-link active" data-page="dashboard">⌂ Dashboard</button>
+      <button class="nav-link" data-page="schedule">▦ My Schedule</button>
+      <button class="nav-link" data-page="announcements">▤ Announcements</button>
+      <button class="nav-link" data-page="classmates">♧ Classmates</button>
+      <button class="nav-link" data-page="quiz">✎ Quiz Arena</button>
+      <button class="nav-link" data-page="leaderboard">♛ Leaderboard</button>
+      <button class="nav-link" data-page="chat">☏ Group Chat</button>
+
+      <div class="sidebar-bottom">
+        <p>STUDENT COMMUNITY</p>
+        <strong>Learn. Connect. Engineer.</strong>
+      </div>
+    </aside>
+
+    <main class="main-content">
+
+      <!-- DASHBOARD -->
+      <section id="dashboard" class="page active">
+        <div class="welcome-section">
+          <div>
+            <p class="eyebrow">YOUR ENGINEERING COMMUNITY</p>
+            <h1>Welcome to <span>EngiNerdz!</span></h1>
+            <p>Learn together, challenge yourself, and connect with fellow engineers.</p>
+          </div>
+          <div class="welcome-icon">⚙️</div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <span>📚</span>
+            <p>My Subjects</p>
+            <h2 id="subjectCount">0</h2>
+          </article>
+          <article class="stat-card">
+            <span>👥</span>
+            <p>Classmates</p>
+            <h2 id="classmateCount">0</h2>
+          </article>
+          <article class="stat-card">
+            <span>🏆</span>
+            <p>My Points</p>
+            <h2 id="myPoints">0</h2>
+          </article>
+        </div>
+
+        <div class="content-grid">
+          <article class="panel">
+            <div class="panel-heading">
+              <h2>Next Class</h2>
+              <span class="tag">MY SCHEDULE</span>
+            </div>
+            <h3 id="nextClassName">No upcoming class</h3>
+            <p id="nextClassDetails">Add your classes in My Schedule.</p>
+            <div id="countdown" class="countdown">--:--:--</div>
+            <button class="btn btn-primary" data-go="schedule">Manage Schedule</button>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <h2>Quick Access</h2>
+            </div>
+            <div class="quick-links">
+              <button data-go="quiz">✎ Take a Quiz</button>
+              <button data-go="classmates">♧ Find Classmates</button>
+              <button data-go="chat">☏ Open Group Chat</button>
+            </div>
+          </article>
+        </div>
+
+        <article class="panel announcement-preview">
+          <div class="panel-heading">
+            <h2>Latest Announcements</h2>
+            <button class="text-button" data-go="announcements">View All</button>
+          </div>
+          <div id="dashboardAnnouncements">
+            <p class="muted">No announcements yet.</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- SCHEDULE -->
+      <section id="schedule" class="page">
+        <div class="page-heading">
+          <p class="eyebrow">STAY ORGANIZED</p>
+          <h1>My Schedule</h1>
+          <p>Manage your personalized class timetable.</p>
+        </div>
+
+        <article class="panel">
+          <h2>Add a Class</h2>
+          <form id="scheduleForm" class="form-grid">
+            <input id="classSubject" placeholder="Subject name" required />
+            <input id="classRoom" placeholder="Room / Location" required />
+            <select id="classDay" required>
+              <option value="">Select day</option>
+              <option>Monday</option>
+              <option>Tuesday</option>
+              <option>Wednesday</option>
+              <option>Thursday</option>
+              <option>Friday</option>
+              <option>Saturday</option>
+              <option>Sunday</option>
+            </select>
+            <label>Start time <input id="classStart" type="time" required /></label>
+            <label>End time <input id="classEnd" type="time" required /></label>
+            <button class="btn btn-primary" type="submit">Add Class</button>
+          </form>
+        </article>
+
+        <article class="panel">
+          <h2>My Weekly Timetable</h2>
+          <div id="scheduleList" class="schedule-list">
+            <p class="muted">Your classes will appear here.</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- ANNOUNCEMENTS -->
+      <section id="announcements" class="page">
+        <div class="page-heading">
+          <p class="eyebrow">STAY UPDATED</p>
+          <h1>Announcements</h1>
+          <p>Important updates and reminders for students.</p>
+        </div>
+
+        <article class="panel">
+          <form id="announcementForm" class="form-grid">
+            <input id="announcementTitle" placeholder="Announcement title" required />
+            <textarea id="announcementBody" placeholder="Write your announcement..." required></textarea>
+            <button class="btn btn-primary" type="submit">Post Announcement</button>
+          </form>
+        </article>
+
+        <div id="announcementList" class="stack-list">
+          <p class="muted">No announcements available.</p>
+        </div>
+      </section>
+
+      <!-- CLASSMATES -->
+      <section id="classmates" class="page">
+        <div class="page-heading">
+          <p class="eyebrow">CONNECT WITH STUDENTS</p>
+          <h1>Classmates</h1>
+          <p>Find fellow engineering students by course and section.</p>
+        </div>
+
+        <article class="panel">
+          <h2>Student Access</h2>
+          <form id="profileForm" class="form-grid">
+            <input id="studentName" placeholder="Full name" required />
+            <select id="studentCourse" required>
+              <option value="">Select engineering course</option>
+              <option>BS Industrial Engineering</option>
+              <option>BS Computer Engineering</option>
+              <option>BS Electrical Engineering</option>
+              <option>BS Mechanical Engineering</option>
+              <option>BS Civil Engineering</option>
+              <option>Other Engineering Course</option>
+            </select>
+            <input id="studentSection" placeholder="Section (e.g. BSIE 1B)" required />
+            <input id="inviteCode" placeholder="Class invite code (optional)" />
+            <button class="btn btn-primary" type="submit">Save Student Profile</button>
+          </form>
+          <p class="muted small">Google sign-in or a class invite code can be used for access. Invite-code verification must be secured on the backend before real deployment.</p>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading">
+            <h2>Student Directory</h2>
+            <input id="studentSearch" placeholder="Search students..." />
+          </div>
+          <div id="studentList" class="student-list">
+            <p class="muted">Sign in and complete your profile to get started.</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- QUIZ ARENA -->
+      <section id="quiz" class="page">
+        <div class="page-heading">
+          <p class="eyebrow">TEST YOUR KNOWLEDGE</p>
+          <h1>Quiz Arena</h1>
+          <p>Practice individually or challenge other engineering students.</p>
+        </div>
+
+        <article class="panel">
+          <h2>Choose Your Battle</h2>
+          <div class="mode-grid">
+            <button class="mode-card" data-mode="solo">
+              <span>🧠</span>
+              <h3>Individual Quiz</h3>
+              <p>Answer questions and improve your score.</p>
+            </button>
+            <button class="mode-card" data-mode="pvp">
+              <span>⚔️</span>
+              <h3>Individual PvP</h3>
+              <p>Compete against another student.</p>
+            </button>
+            <button class="mode-card" data-mode="team">
+              <span>👥</span>
+              <h3>Team Battle</h3>
+              <p>Work together and compete as a team.</p>
+            </button>
+          </div>
+          <p id="selectedMode" class="muted">Select a quiz mode to continue.</p>
+        </article>
+
+        <article class="panel">
+          <h2>Available Subjects</h2>
+          <div id="quizSubjects" class="subject-grid">
+            <button class="subject-card" data-subject="Engineering Fundamentals">Engineering Fundamentals</button>
+            <button class="subject-card" data-subject="Mathematics">Mathematics</button>
+            <button class="subject-card" data-subject="Engineering Safety">Engineering Safety</button>
+            <button class="subject-card" data-subject="Physics">Physics</button>
+            <button class="subject-card" data-subject="Programming">Programming</button>
+          </div>
+        </article>
+
+        <article id="quizPanel" class="panel hidden">
+          <div class="panel-heading">
+            <h2 id="quizTitle">Quiz</h2>
+            <span id="quizTimer" class="tag">Timer: 00:00</span>
+          </div>
+          <div id="quizContent"></div>
+          <div id="quizResult"></div>
+        </article>
+      </section>
+
+      <!-- LEADERBOARD -->
+      <section id="leaderboard" class="page">
+        <div class="page-heading">
+          <p class="eyebrow">CELEBRATE YOUR PROGRESS</p>
+          <h1>Leaderboard</h1>
+          <p>See how students perform in the Quiz Arena.</p>
+        </div>
+
+        <article class="panel">
+          <div class="panel-heading">
+            <h2>Top Students</h2>
+            <span class="tag">ALL ENGINEERING</span>
+          </div>
+          <div id="leaderboardList">
+            <p class="muted">No scores yet. Take a quiz to get started!</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- GROUP CHAT -->
+      <section id="chat" class="page">
+        <div class="page-heading">
+          <p class="eyebrow">COMMUNICATE AND COLLABORATE</p>
+          <h1>Group Chat</h1>
+          <p>Talk with your section or connect with engineering students.</p>
+        </div>
+
+        <article class="panel">
+          <label for="chatRoom">Choose Chat Room</label>
+          <select id="chatRoom">
+            <option value="section">My Section</option>
+            <option value="engineering">All Engineering Students</option>
+          </select>
+
+          <div id="chatMessages" class="chat-messages">
+            <p class="muted">Sign in to access the chat.</p>
+          </div>
+
+          <form id="chatForm" class="chat-form">
+            <input id="chatInput" placeholder="Write a message..." autocomplete="off" required />
+            <button class="btn btn-primary" type="submit">Send</button>
+          </form>
+        </article>
+      </section>
+
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
