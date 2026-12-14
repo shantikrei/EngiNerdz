@@ -1,0 +1,36 @@
+EngiNerdz Firebase permission + battle-save repair
+
+IMPORTANT: Keep your existing firebase-config.js. It contains the Firebase project configuration used by your website.
+
+WHAT WAS FOUND IN THE supplied screenshot:
+- Firestore schedule read: Missing or insufficient permissions.
+- Realtime Database chat read: permission_denied at /chats/engine.
+- Battle result save: Missing or insufficient permissions.
+
+FILES UPDATED:
+- app.js: battle save now reports which database stage failed, only marks a result saved after both stages succeed, prevents concurrent duplicate attempts, and uses a deterministic Firestore battle-score document ID to avoid duplicate score documents on retries.
+- database.rules.json: supports both /chats/engine (older deployed path shown in screenshot) and /chats/engineering; retains section chat and room rules; permits a player's own result write while game is playing or finished.
+- firestore.rules: includes owner-only personal schedule access and signed-in score reads / own-score creates.
+
+APPLY BOTH RULE SETS:
+1. Firebase Console > Realtime Database > Rules. Replace the rules with database.rules.json from this ZIP and click Publish.
+2. Firebase Console > Firestore Database > Rules. Replace the rules with firestore.rules from this ZIP and click Publish.
+3. Do not paste Realtime Database rules into Firestore or vice versa. They are different rule languages.
+
+DEPLOY THE WEBSITE:
+1. Upload the updated app.js, index.html, styles.css and images folder to the same GitHub Pages repository location used by the website. Keep the project structure.
+2. Do NOT replace firebase-config.js with another project's configuration. Keep your existing file.
+3. Commit the changes and wait for GitHub Pages to publish.
+4. Open the site and press Ctrl+Shift+R to bypass the browser cache.
+
+TEST:
+- Sign in.
+- Open My Schedule and try loading/adding one schedule item.
+- Open Group Chat and load/send one message in All Engineering Students.
+- Run a battle with two accounts and finish it.
+- Open Leaderboard and confirm the battle score appears.
+
+NOTES:
+- This fixes the permission path mismatch and battle save retry/duplicate handling in the supplied project. It cannot publish rules or deploy GitHub Pages on your behalf.
+- If a permission error remains after publishing BOTH rule sets and deploying app.js, send the new exact console error. Confirm that the Firebase project selected in Console is the same project used by firebase-config.js.
+- Section chat UI separation is not secure section-level authorization by itself; trusted server-side membership enforcement is still needed for private sections.

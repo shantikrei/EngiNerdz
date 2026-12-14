@@ -1,0 +1,53 @@
+EngiNerdz update: classmates, schedule diagnostics, announcements and chat
+
+Files changed:
+- app.js: filters classmates to the signed-in student's exact course + section; separates section chat paths by course + section; adds delete controls for your own announcements and chat messages; displays the Firebase error code when schedule/chat operations fail.
+- index.html: clarifies classmates and section-chat labels.
+- database.rules.json: allows an authenticated author to delete their own chat messages while preventing deletion of another user's message.
+
+Firebase setup:
+1. Back up your current project folder first.
+2. Replace the project files with the files in this ZIP, keeping firebase-config.js values for your own Firebase project.
+3. Firebase Console > Realtime Database > Rules: publish the contents of database.rules.json.
+4. Firebase Console > Firestore Database > Rules: keep/publish the supplied firestore.rules. It permits each student to access their own schedule and announcement authors to delete their own announcements.
+5. Upload the updated app.js, index.html, and styles.css (and images folder if you are replacing the full project) to the same GitHub Pages repository. Do not overwrite your Firebase project configuration with another project's configuration.
+
+Important privacy note:
+The app now displays only classmates with the same course and section and uses a unique course+section chat path. However, the current Realtime Database rules only require sign-in for reading chat paths. This separates the chat interface, but it is NOT secure section-level privacy against a technically curious signed-in user. True private section chat requires trusted server-side membership verification (for example Firebase custom claims or Cloud Functions); do not treat the current client-side filtering as access control.
+
+If schedule still fails, the page now displays the Firebase error code/message. That exact error is needed to identify whether Firestore rules, project configuration, or network access is responsible.
+
+
+DEADLINE TRACKER UPDATE
+- Added a Deadlines navigation page and an Upcoming Deadlines dashboard preview.
+- Added deadline creation, priority/status labels, live countdowns, filters, completion, and in-page delete confirmation.
+- Deadline records are stored locally in the browser using the enginerdz_deadlines key.
+- Added responsive styling; existing login, schedule, quiz, leaderboard, and chat features were left intact.
+
+STANDARDIZED SECTION PICKER UPDATE
+- Replaced free-text section entry in first-time registration and the profile editor with course-dependent dropdowns.
+- Added the provided available section options for Industrial, Computer, Civil, Electrical, and Mechanical Engineering.
+- Section values are stored using the exact standardized option text to prevent spacing/format variations.
+- Existing profile records with a section that is not in the supplied list will need the student to select a valid section when editing their profile.
+- Industrial Engineering section options include BSIE 1A-D, BSIE 1B-D, BSIE 1A-N, and BSIE 1B-N (corrected per user clarification).
+
+
+SECTION LABEL CORRECTION
+- Electrical Engineering options: BSEE 1-D and BSEE 1-N.
+- Mechanical Engineering options: BSME 1-D and BSME 1-N.
+
+NOTES LIBRARY - GOOGLE DRIVE SHARING
+- Added a Notes page to the sidebar navigation.
+- Students can share resource title, subject, optional description, and a Google Drive/Google Docs link.
+- Notes are stored as metadata in the Firestore `resources` collection; the actual file remains in Google Drive.
+- Added resource search, subject filtering, open-file links, and owner-only removal from the EngiNerdz listing.
+- No Firebase Storage upload is used by this feature.
+- IMPORTANT: Publish the updated firestore.rules in Firebase Console > Firestore Database > Rules before testing.
+- IMPORTANT: Students must set Google Drive General access to "Anyone with the link" and role to Viewer (or otherwise grant access to their intended classmates).
+
+UPDATE: LEADERBOARD REMOVED + POMODORO FOCUS TIMER ADDED
+- Removed the Leaderboard item from the sidebar and removed its page section.
+- Removed automatic leaderboard loading from the app flow. Quiz score saving and quiz battle results remain available.
+- Added a Pomodoro Focus Timer page with Focus (25 min), Short Break (5 min), and Long Break (15 min) modes.
+- Added Start/Pause and Reset controls, editable durations, and an end-of-session alert.
+- Timer runs locally in the browser; it does not require Firestore or additional Firebase setup.

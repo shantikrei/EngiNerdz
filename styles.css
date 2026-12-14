@@ -1208,3 +1208,201 @@ textarea:focus {
     height: 38px;
   }
 }
+
+/* REAL-TIME BATTLE UI */
+.battle-intro, .battle-lobby, .battle-countdown, .battle-results {
+  text-align: center;
+  padding: 12px 4px;
+}
+.battle-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0;
+}
+.battle-secondary {
+  color: var(--red);
+  border-color: var(--red);
+}
+.battle-code {
+  display: inline-block;
+  margin: 12px auto;
+  padding: 12px 24px;
+  border: 2px dashed var(--yellow);
+  border-radius: 12px;
+  background: #fff8e8;
+  color: var(--red-dark);
+  font-size: clamp(28px, 6vw, 42px);
+  font-weight: 800;
+  letter-spacing: 5px;
+}
+.battle-player-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  text-align: left;
+  margin-top: 22px;
+}
+.battle-player-columns section {
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fffdfb;
+}
+.battle-player-columns h3 { margin-bottom: 10px; color: var(--red); }
+.battle-player { padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+.battle-countdown strong {
+  display: block;
+  color: var(--red);
+  font-size: 76px;
+  line-height: 1.2;
+}
+.battle-status-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.battle-question-timer { color: var(--red); font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.battle-progress { height: 8px; overflow: hidden; margin: 15px 0 22px; border-radius: 20px; background: #f2e8e5; }
+.battle-progress span { display: block; height: 100%; border-radius: inherit; background: var(--red); transition: width .2s linear; }
+.battle-option:disabled { opacity: .75; cursor: not-allowed; }
+.battle-result-list { max-width: 620px; margin: 18px auto; text-align: left; }
+@media (max-width: 600px) {
+  .battle-player-columns { grid-template-columns: 1fr; }
+  .battle-actions { flex-direction: column; }
+  .battle-actions .btn { width: 100%; }
+}
+
+/* First-year subject organization */
+.subject-category-label {
+  grid-column: 1 / -1;
+  margin: 14px 0 2px;
+  padding: 10px 12px;
+  border-left: 4px solid var(--primary, #a71924);
+  background: #fff7e8;
+  color: #7e1720;
+  font-weight: 800;
+  border-radius: 6px;
+}
+.quiz-option:disabled { cursor: not-allowed; opacity: .78; }
+
+
+/* DEADLINE TRACKER START */
+.dl-dashboard-panel { margin-top:22px; }
+.dl-form { display:grid; grid-template-columns:1fr 1fr; gap:9px 14px; }
+.dl-form label { color:var(--text); font-size:13px; font-weight:700; align-self:end; }
+.dl-form label span { color:var(--red); }
+.dl-form .dl-optional { color:var(--muted); font-weight:400; }
+.dl-form input,.dl-form select { width:100%; min-width:0; padding:12px 13px; border:1px solid var(--border); border-radius:10px; background:#fff; color:var(--text); outline:none; }
+.dl-form input:focus,.dl-form select:focus { border-color:var(--red); box-shadow:0 0 0 3px rgba(167,25,36,.08); }
+.dl-submit,.dl-error { grid-column:1 / -1; }
+.dl-error { min-height:0; color:var(--red); font-size:12px; }
+.dl-list-heading { display:flex; align-items:center; justify-content:space-between; gap:15px; flex-wrap:wrap; margin-bottom:18px; }
+.dl-list-heading h2 { margin:0; }
+.dl-filters { display:flex; flex-wrap:wrap; gap:6px; }
+.dl-filter { border:1px solid var(--border); background:#fff; color:#625b5b; border-radius:20px; padding:8px 13px; font-size:12px; font-weight:700; }
+.dl-filter.active { background:var(--red); border-color:var(--red); color:#fff; }
+.dl-items { display:grid; gap:11px; }
+.dl-item { display:flex; align-items:flex-start; justify-content:space-between; gap:14px; border:1px solid var(--border); border-radius:13px; padding:15px; min-width:0; }
+.dl-item-main { display:flex; align-items:flex-start; gap:11px; min-width:0; flex:1; }
+.dl-item-main input[type=checkbox] { width:19px; height:19px; margin-top:3px; accent-color:var(--red); flex-shrink:0; cursor:pointer; }
+.dl-item-copy { min-width:0; }
+.dl-item-copy h3 { font-family:"DM Sans",sans-serif; font-size:15px; overflow-wrap:anywhere; margin-bottom:4px; }
+.dl-item-copy p { color:var(--muted); font-size:12px; margin-top:4px; overflow-wrap:anywhere; }
+.dl-done .dl-item-copy h3,.dl-done .dl-item-copy p { text-decoration:line-through; opacity:.65; }
+.dl-meta { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+.dl-badge { display:inline-flex; align-items:center; border-radius:20px; padding:4px 9px; font-size:10px; font-weight:800; }
+.dl-priority-low { color:#287345; background:#e8f5ec; }
+.dl-priority-medium { color:#a65a08; background:#fff1dc; }
+.dl-priority-high { color:#a71924; background:#fde8e9; }
+.dl-status-normal { color:#625b5b; background:#f1efed; }
+.dl-status-soon { color:#a65a08; background:#fff1dc; }
+.dl-status-overdue { color:#a71924; background:#fde8e9; }
+.dl-countdown { color:var(--red); font-size:12px; font-weight:700; margin-top:7px; }
+.dl-done .dl-countdown { color:var(--green); }
+.dl-delete { flex-shrink:0; border:0; background:transparent; color:var(--red); padding:8px 10px; border-radius:8px; font-size:12px; font-weight:700; }
+.dl-delete:hover { background:var(--red-light); }
+.dl-completed-section { margin-top:24px; padding-top:18px; border-top:1px solid var(--border); }
+.dl-completed-section h3 { font-size:18px; margin-bottom:12px; }
+.dl-confirm { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:10px; padding:11px 13px; border-radius:10px; background:#fff1dc; color:#70430d; font-size:13px; }
+.dl-confirm:empty { display:none; }
+.dl-confirm button { border:0; border-radius:8px; padding:8px 12px; font-weight:700; }
+.dl-confirm-yes { background:var(--red); color:#fff; }
+.dl-confirm-no { background:#fff; color:var(--text); }
+.dl-empty { color:var(--muted); font-size:13px; padding:10px 0; }
+.dl-dashboard-item { display:flex; justify-content:space-between; gap:12px; padding:10px 0; border-bottom:1px solid var(--border); }
+.dl-dashboard-item:last-child { border-bottom:0; }
+.dl-dashboard-item strong { display:block; font-size:13px; overflow-wrap:anywhere; }
+.dl-dashboard-item small { display:block; color:var(--muted); margin-top:4px; font-size:11px; }
+.dl-dashboard-item .dl-countdown { text-align:right; min-width:90px; }
+@media(max-width:650px) { .dl-form { grid-template-columns:1fr; } .dl-form label { margin-top:5px; } .dl-form input,.dl-form select,.dl-submit { width:100%; min-height:46px; } .dl-item { padding:12px; gap:6px; } .dl-delete { padding:10px; min-height:42px; } .dl-filters { width:100%; } .dl-filter { flex:1; padding:10px 8px; } .dl-dashboard-item { align-items:flex-start; } }
+/* DEADLINE TRACKER END */
+
+
+/* CLASS SCHEDULE MULTI-DAY + VISUAL TIMETABLE START */
+.schedule-days-field { grid-column:1 / -1; min-width:0; border:1px solid var(--border); border-radius:12px; padding:12px 14px 14px; }
+.schedule-days-field legend { padding:0 5px; font-size:13px; font-weight:700; color:var(--text); }
+.schedule-days-field legend .muted { font-weight:400; font-size:12px; }
+.schedule-day-options { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:9px; }
+.schedule-day-options label { display:flex; align-items:center; gap:7px; min-height:40px; padding:8px 10px; border:1px solid var(--border); border-radius:9px; font-size:12px; font-weight:600; cursor:pointer; }
+.schedule-day-options input { width:17px; height:17px; accent-color:var(--red); }
+.class-schedule-customize { display:grid; grid-template-columns:1fr minmax(160px,240px); align-items:center; gap:12px; }
+.class-schedule-customize h2 { margin-bottom:4px; }
+.class-schedule-customize p { margin:0; }
+.class-schedule-customize label { font-size:12px; font-weight:700; }
+.class-schedule-theme { width:100%; padding:11px 12px; border:1px solid var(--border); border-radius:10px; background:#fff; color:var(--text); }
+.class-schedule-titlebar { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:16px; }
+.class-schedule-titlebar h2 { margin-bottom:4px; }
+.class-schedule-titlebar p { margin:0; }
+.class-schedule-grid-wrap { overflow-x:auto; padding-bottom:8px; }
+.cs-grid { display:grid; min-width:100%; width:max-content; position:relative; }
+.cs-head { display:flex; justify-content:center; align-items:center; font-size:11px; font-weight:800; color:var(--muted); border-bottom:2px solid var(--border); }
+.cs-time-head { justify-content:flex-start; }
+.cs-time { display:flex; align-items:flex-start; padding-top:5px; color:var(--muted); font-size:10px; white-space:nowrap; border-bottom:1px solid var(--border); }
+.cs-slot { border-bottom:1px solid var(--border); border-left:1px solid var(--border); }
+.cs-class { z-index:1; margin:3px 4px; padding:8px 6px; border-radius:9px; background:var(--cs-block,#648f70); color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:4px; min-width:0; overflow:hidden; }
+.cs-class strong { font-size:11px; line-height:1.25; overflow-wrap:anywhere; }
+.cs-class small { font-size:9px; opacity:.95; overflow-wrap:anywhere; }
+.class-schedule-grid-wrap[data-theme="sage"] { --cs-block:#648f70; }
+.class-schedule-grid-wrap[data-theme="cherry"] { --cs-block:#a71924; }
+.class-schedule-grid-wrap[data-theme="ocean"] { --cs-block:#648eb5; }
+.class-schedule-grid-wrap[data-theme="lavender"] { --cs-block:#9380b7; }
+.class-schedule-grid-wrap[data-theme="rose"] { --cs-block:#c9899b; }
+.class-schedule-grid-wrap[data-theme="coffee"] { --cs-block:#94745b; }
+/* CLASS SCHEDULE MULTI-DAY + VISUAL TIMETABLE END */
+
+/* NOTES LIBRARY */
+.notes-tools { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(190px, 1fr); gap: 12px; margin: 16px 0 20px; }
+.notes-tools input, .notes-tools select { width: 100%; min-height: 44px; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; background: white; color: var(--text); }
+.notes-list { display: grid; gap: 12px; }
+.note-card { display: flex; align-items: center; gap: 16px; padding: 16px; border: 1px solid var(--border); border-radius: 14px; background: #fff; }
+.note-card-icon { width: 48px; height: 48px; flex: 0 0 48px; display: grid; place-items: center; border-radius: 12px; background: var(--red-light); font-size: 23px; }
+.note-card-content { min-width: 0; flex: 1; }
+.note-card-content h3 { font-family: "DM Sans", sans-serif; font-size: 1rem; margin-bottom: 7px; overflow-wrap: anywhere; }
+.note-card-content p { color: var(--muted); margin: 8px 0; overflow-wrap: anywhere; }
+.note-card-content small { display: block; color: var(--muted); margin-top: 8px; }
+.note-card-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.note-card-actions a { text-decoration: none; white-space: nowrap; }
+.note-delete { white-space: nowrap; }
+.notes-form { margin-top: 16px; }
+@media (max-width: 640px) {
+  .notes-tools { grid-template-columns: 1fr; }
+  .note-card { align-items: flex-start; flex-wrap: wrap; }
+  .note-card-content { flex-basis: calc(100% - 64px); }
+  .note-card-actions { width: 100%; padding-left: 64px; }
+}
+
+
+/* POMODORO FOCUS TIMER */
+.focus-timer-panel { max-width: 680px; margin: 0 auto; padding: 28px; }
+.focus-mode-buttons { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+.focus-mode { border: 1px solid var(--border); background: #fff; color: var(--text); border-radius: 999px; padding: 10px 16px; font-weight: 700; cursor: pointer; }
+.focus-mode.active { background: var(--red-light); border-color: var(--red); color: var(--red); }
+.focus-clock-wrap { text-align: center; padding: 30px 12px 22px; }
+.focus-clock { font-size: clamp(4rem, 14vw, 7rem); line-height: 1; letter-spacing: -4px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--text); }
+.focus-status { margin: 14px 0 0; color: var(--muted); font-weight: 600; }
+.focus-controls { display: flex; justify-content: center; gap: 10px; }
+.focus-controls button { min-width: 115px; }
+.focus-settings { display: grid; grid-template-columns: 1fr 120px; gap: 10px 14px; align-items: center; max-width: 440px; margin: 28px auto 0; padding-top: 22px; border-top: 1px solid var(--border); }
+.focus-settings label { font-size: 13px; font-weight: 600; }
+.focus-settings input { width: 100%; min-height: 40px; border: 1px solid var(--border); border-radius: 9px; padding: 8px 10px; color: var(--text); background: #fff; }
+.focus-settings button { grid-column: 1 / -1; justify-self: center; margin-top: 5px; }
+.focus-tip { max-width: 470px; margin: 22px auto 0; text-align: center; color: var(--muted); font-size: 13px; }
+@media(max-width: 520px) { .focus-timer-panel { padding: 20px 14px; } .focus-settings { grid-template-columns: 1fr 95px; } .focus-mode { padding: 9px 12px; font-size: 12px; } }

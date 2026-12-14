@@ -25,7 +25,7 @@ service cloud.firestore {
 
       allow delete: if isOwner(userId);
 
-      // Personal class schedules
+      // Personal class schedules: only the signed-in student can access their own schedule.
       match /schedule/{scheduleId} {
         allow read, create, update, delete: if isOwner(userId);
       }
@@ -47,7 +47,7 @@ service cloud.firestore {
         && resource.data.uid == request.auth.uid;
     }
 
-    // Quiz scores
+    // Quiz and battle scores
     match /scores/{scoreId} {
       allow read: if signedIn();
 
@@ -65,18 +65,33 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
-    // Shared learning resources
+    // Shared learning resources. The actual files stay in Google Drive;
+    // Firestore stores only metadata and the student's share link.
     match /resources/{resourceId} {
       allow read: if signedIn();
 
       allow create: if signedIn()
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.title is string
-        && request.resource.data.fileName is string
-        && request.resource.data.filePath is string
-        && request.resource.data.downloadURL is string;
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 120
+        && request.resource.data.subject is string
+        && request.resource.data.subject.size() <= 100
+        && request.resource.data.description is string
+        && request.resource.data.description.size() <= 500
+        && request.resource.data.uploaderName is string
+        && request.resource.data.uploaderName.size() <= 100
+        && request.resource.data.driveUrl is string
+        && (
+          request.resource.data.driveUrl.matches('https://drive[.]google[.]com/.*')
+          || request.resource.data.driveUrl.matches('https://docs[.]google[.]com/.*')
+        );
 
-      allow update, delete: if signedIn()
+      allow update: if signedIn()
+        && resource.data.uid == request.auth.uid
+        && request.resource.data.uid == resource.data.uid;
+
+      allow delete: if signedIn()
         && resource.data.uid == request.auth.uid;
     }
 

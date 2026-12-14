@@ -15,16 +15,16 @@
 </head>
 
 <body>
-
-  <!-- WELCOME / GOOGLE SIGN-IN SCREEN -->
+  <!-- PUBLIC LOGIN SCREEN: shown before the student dashboard -->
   <section id="authScreen" class="auth-screen">
-    <span class="auth-glow auth-glow-one"></span>
-    <span class="auth-glow auth-glow-two"></span>
+    <div class="auth-glow auth-glow-one"></div>
+    <div class="auth-glow auth-glow-two"></div>
     <div class="auth-content">
-      <img class="auth-logo" src="images/enginerdz-logo.png" alt="COEN Engineering / EngiNerdz logo">
+      <img class="auth-logo" src="images/enginerdz-logo.png" alt="EngiNerdz logo" />
       <p class="auth-kicker">ENGINEERING STUDENT HUB</p>
       <h1>Welcome, Fellow <span>Engineer!</span></h1>
       <p class="auth-intro">Learn, connect, and grow with your engineering community. Sign in to continue to EngiNerdz.</p>
+
       <div class="auth-card">
         <p class="auth-card-kicker">YOUR ENGINEERING COMMUNITY</p>
         <h2>Welcome to EngiNerdz</h2>
@@ -39,42 +39,47 @@
     </div>
   </section>
 
-  <!-- FIRST-TIME STUDENT REGISTRATION -->
+  <!-- FIRST-TIME STUDENT PROFILE SETUP -->
   <section id="registrationScreen" class="registration-screen hidden">
-    <span class="auth-glow auth-glow-one"></span>
-    <span class="auth-glow auth-glow-two"></span>
-    <div class="registration-card">
-      <img class="registration-logo" src="images/enginerdz-logo.png" alt="EngiNerdz logo">
-      <p class="auth-kicker">STUDENT REGISTRATION</p>
-      <h1>Complete Your Profile</h1>
-      <p class="registration-intro">Tell us a little about yourself before entering the EngiNerdz student hub.</p>
-      <div class="signed-in-user">
-        <img id="registrationPhoto" class="registration-avatar hidden" alt="Google profile photo">
-        <div>
-          <strong id="registrationGoogleName">Google account connected</strong>
-          <span id="registrationGoogleEmail"></span>
+    <div class="auth-glow auth-glow-one"></div>
+    <div class="auth-glow auth-glow-two"></div>
+    <div class="auth-content">
+      <img class="auth-logo registration-logo" src="images/enginerdz-logo.png" alt="EngiNerdz logo" />
+      <p class="auth-kicker">ONE LAST STEP</p>
+      <h1>Complete Your <span>Student Profile</span></h1>
+      <p class="auth-intro">Tell us a little about yourself so we can connect you with your engineering classmates.</p>
+      <div class="registration-card">
+        <h1>Student Registration</h1>
+        <p class="registration-intro">Your profile helps identify your course and section.</p>
+        <div class="signed-in-user">
+          <img id="registrationPhoto" class="registration-avatar hidden" alt="Google profile photo" />
+          <div>
+            <strong id="registrationGoogleName">Google account connected</strong>
+            <span id="registrationGoogleEmail"></span>
+          </div>
         </div>
+        <form id="registrationForm" class="registration-form">
+          <label for="registrationName">Full name</label>
+          <input id="registrationName" placeholder="Enter your full name" required />
+          <label for="registrationCourse">Engineering course</label>
+          <select id="registrationCourse" required>
+            <option value="">Select engineering course</option>
+            <option>BS Industrial Engineering</option>
+            <option>BS Computer Engineering</option>
+            <option>BS Electrical Engineering</option>
+            <option>BS Mechanical Engineering</option>
+            <option>BS Civil Engineering</option>
+          </select>
+          <label for="registrationSection">Course section</label>
+          <select id="registrationSection" required disabled><option value="">Select your available section</option></select>
+          <button id="completeRegistrationBtn" class="btn btn-primary registration-submit" type="submit">Complete Registration</button>
+        </form>
+        <button id="registrationSignOutBtn" class="back-signout-btn" type="button">Sign out and use another Google account</button>
       </div>
-      <form id="registrationForm" class="registration-form">
-        <label for="registrationName">Full name</label>
-        <input id="registrationName" type="text" placeholder="Enter your full name" autocomplete="name" required>
-        <label for="registrationCourse">Engineering course</label>
-        <select id="registrationCourse" required>
-          <option value="">Select your course</option>
-          <option>BS Industrial Engineering</option>
-          <option>BS Computer Engineering</option>
-          <option>BS Electrical Engineering</option>
-          <option>BS Mechanical Engineering</option>
-          <option>BS Civil Engineering</option>
-          <option>Other Engineering Course</option>
-        </select>
-        <label for="registrationSection">Section</label>
-        <input id="registrationSection" type="text" placeholder="e.g. BSIE 1B" required>
-        <button id="completeRegistrationBtn" class="google-signin-btn registration-submit" type="submit">Complete Registration</button>
-      </form>
-      <button id="registrationSignOutBtn" class="back-signout-btn" type="button">Use a different Google account</button>
+      <p class="auth-footer">LEARN · CONNECT · ENGINEER</p>
     </div>
   </section>
+
   <header class="topbar">
     <a class="brand" href="#">
       <img class="brand-logo" src="images/enginerdz-logo.png" alt="EngiNerdz logo" />
@@ -93,10 +98,13 @@
 
       <button class="nav-link active" data-page="dashboard">⌂ Dashboard</button>
       <button class="nav-link" data-page="schedule">▦ My Schedule</button>
+      <button class="nav-link" data-page="class-schedule">▤ Class Schedule</button>
+      <button class="nav-link" data-page="dl-deadlines">⏰ Deadlines</button>
       <button class="nav-link" data-page="announcements">▤ Announcements</button>
+      <button class="nav-link" data-page="notes">📚 Notes</button>
       <button class="nav-link" data-page="classmates">♧ Classmates</button>
+      <button class="nav-link" data-page="focus-timer">⏱️ Focus Timer</button>
       <button class="nav-link" data-page="quiz">✎ Quiz Arena</button>
-      <button class="nav-link" data-page="leaderboard">♛ Leaderboard</button>
       <button class="nav-link" data-page="chat">☏ Group Chat</button>
 
       <div class="sidebar-bottom">
@@ -160,6 +168,11 @@
           </article>
         </div>
 
+        <article class="panel dl-dashboard-panel">
+          <div class="panel-heading"><h2>Upcoming Deadlines</h2><button class="text-button" data-go="dl-deadlines">View All</button></div>
+          <div id="dl-dashboard-list"><p class="muted">No deadlines yet. Add your first one!</p></div>
+        </article>
+
         <article class="panel announcement-preview">
           <div class="panel-heading">
             <h2>Latest Announcements</h2>
@@ -184,16 +197,18 @@
           <form id="scheduleForm" class="form-grid">
             <input id="classSubject" placeholder="Subject name" required />
             <input id="classRoom" placeholder="Room / Location" required />
-            <select id="classDay" required>
-              <option value="">Select day</option>
-              <option>Monday</option>
-              <option>Tuesday</option>
-              <option>Wednesday</option>
-              <option>Thursday</option>
-              <option>Friday</option>
-              <option>Saturday</option>
-              <option>Sunday</option>
-            </select>
+            <fieldset class="schedule-days-field">
+              <legend>Class days <span class="muted">(select all that apply)</span></legend>
+              <div class="schedule-day-options">
+                <label><input type="checkbox" name="classDays" value="Monday"> Monday</label>
+                <label><input type="checkbox" name="classDays" value="Tuesday"> Tuesday</label>
+                <label><input type="checkbox" name="classDays" value="Wednesday"> Wednesday</label>
+                <label><input type="checkbox" name="classDays" value="Thursday"> Thursday</label>
+                <label><input type="checkbox" name="classDays" value="Friday"> Friday</label>
+                <label><input type="checkbox" name="classDays" value="Saturday"> Saturday</label>
+                <label><input type="checkbox" name="classDays" value="Sunday"> Sunday</label>
+              </div>
+            </fieldset>
             <label>Start time <input id="classStart" type="time" required /></label>
             <label>End time <input id="classEnd" type="time" required /></label>
             <button class="btn btn-primary" type="submit">Add Class</button>
@@ -207,6 +222,64 @@
           </div>
         </article>
       </section>
+
+      <!-- CLASS SCHEDULE VIEW START -->
+      <section id="class-schedule" class="page">
+        <div class="page-heading">
+          <p class="eyebrow">YOUR WEEK AT A GLANCE</p>
+          <h1>Class Schedule</h1>
+          <p>See all your classes in one weekly timetable and make it your own.</p>
+        </div>
+        <article class="panel class-schedule-customize">
+          <div>
+            <h2>Personalize your timetable</h2>
+            <p class="muted">Choose a color theme for your class blocks.</p>
+          </div>
+          <label for="classScheduleTheme">Color theme</label>
+          <select id="classScheduleTheme" class="class-schedule-theme">
+            <option value="sage">Sage Green</option>
+            <option value="cherry">Cherry Red</option>
+            <option value="ocean">Ocean Blue</option>
+            <option value="lavender">Lavender</option>
+            <option value="rose">Dusty Pink</option>
+            <option value="coffee">Coffee</option>
+          </select>
+        </article>
+        <article class="panel class-schedule-panel">
+          <div class="class-schedule-titlebar">
+            <div><h2 id="classScheduleTitle">My Class Schedule</h2><p class="muted">Your weekly classes, organized by day and time.</p></div>
+            <span class="tag">WEEKLY VIEW</span>
+          </div>
+          <div id="classScheduleGrid" class="class-schedule-grid-wrap">
+            <p class="muted">Your classes will appear here once you add them in My Schedule.</p>
+          </div>
+        </article>
+      </section>
+      <!-- CLASS SCHEDULE VIEW END -->
+
+      <!-- DEADLINE TRACKER START -->
+      <section id="dl-deadlines" class="page">
+        <div class="page-heading"><p class="eyebrow">STAY ON TRACK</p><h1>Deadlines</h1><p>Keep track of assignments, quizzes, projects, and other important tasks.</p></div>
+        <article class="panel dl-form-panel">
+          <h2>Add a Deadline</h2>
+          <form id="dl-form" class="dl-form">
+            <label for="dl-title">Task title <span>*</span></label><input id="dl-title" type="text" maxlength="140" placeholder="e.g. Calculus problem set" required />
+            <label for="dl-subject">Subject <span class="dl-optional">(optional)</span></label><input id="dl-subject" type="text" maxlength="100" placeholder="e.g. Calculus 1" />
+            <label for="dl-due">Due date and time <span>*</span></label><input id="dl-due" type="datetime-local" required />
+            <label for="dl-priority">Priority</label><select id="dl-priority"><option value="Low">Low</option><option value="Medium" selected>Medium</option><option value="High">High</option></select>
+            <p id="dl-error" class="dl-error" role="alert" aria-live="polite"></p><button class="btn btn-primary dl-submit" type="submit">Add Deadline</button>
+          </form>
+        </article>
+        <article class="panel">
+          <div class="dl-list-heading"><h2>Your Deadlines</h2><div class="dl-filters" role="group" aria-label="Filter deadlines">
+            <button type="button" class="dl-filter active" data-dl-filter="All">All</button><button type="button" class="dl-filter" data-dl-filter="Pending">Pending</button><button type="button" class="dl-filter" data-dl-filter="Completed">Completed</button><button type="button" class="dl-filter" data-dl-filter="Overdue">Overdue</button>
+          </div></div>
+          <div id="dl-confirm" class="dl-confirm" aria-live="polite"></div>
+          <div id="dl-pending-list" class="dl-items"><p class="muted">No deadlines yet. Add your first one!</p></div>
+          <div id="dl-completed-section" class="dl-completed-section"><h3>Completed</h3><div id="dl-completed-list" class="dl-items"></div></div>
+        </article>
+      </section>
+      <!-- DEADLINE TRACKER END -->
 
       <!-- ANNOUNCEMENTS -->
       <section id="announcements" class="page">
@@ -229,12 +302,49 @@
         </div>
       </section>
 
+      <!-- NOTES LIBRARY (Google Drive links; no Firebase Storage required) -->
+      <section id="notes" class="page">
+        <div class="page-heading">
+          <p class="eyebrow">LEARN AND SHARE</p>
+          <h1>Notes Library</h1>
+          <p>Discover reviewers, modules, presentations and learning materials shared by your classmates.</p>
+        </div>
+
+        <article class="panel">
+          <div class="panel-heading"><h2>Share a Learning Resource</h2><span class="tag">GOOGLE DRIVE</span></div>
+          <p class="muted">Upload your file to Google Drive first, set its access to anyone with the link (Viewer), then paste the link below.</p>
+          <form id="noteForm" class="form-grid notes-form">
+            <input id="noteTitle" maxlength="120" placeholder="Resource title (e.g. Engineering Mathematics Reviewer)" required />
+            <select id="noteSubject" required>
+              <option value="">Choose subject</option>
+              <option>Engineering Mathematics</option><option>Physics for Engineers</option>
+              <option>Engineering Drawing / CAD</option><option>Computer Programming</option>
+              <option>Engineering Orientation</option><option>Engineering Safety</option>
+              <option>Math in the Modern World</option><option>Science, Technology &amp; Society (STS)</option>
+              <option>Purposive Communication</option><option>Other</option>
+            </select>
+            <input id="noteDescription" maxlength="500" placeholder="Short description (optional)" />
+            <input id="noteDriveUrl" type="url" placeholder="Paste Google Drive sharing link" required />
+            <button class="btn btn-primary" type="submit">Share to Notes Library</button>
+          </form>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading"><h2>Shared Notes</h2><span class="tag">STUDENT RESOURCES</span></div>
+          <div class="notes-tools">
+            <input id="notesSearch" type="search" placeholder="Search by title, subject or uploader..." />
+            <select id="notesSubjectFilter"><option value="">All subjects</option><option>Engineering Mathematics</option><option>Physics for Engineers</option><option>Engineering Drawing / CAD</option><option>Computer Programming</option><option>Engineering Orientation</option><option>Engineering Safety</option><option>Math in the Modern World</option><option>Science, Technology &amp; Society (STS)</option><option>Purposive Communication</option><option>Other</option></select>
+          </div>
+          <div id="notesList" class="notes-list"><p class="muted">Loading shared notes...</p></div>
+        </article>
+      </section>
+
       <!-- CLASSMATES -->
       <section id="classmates" class="page">
         <div class="page-heading">
           <p class="eyebrow">CONNECT WITH STUDENTS</p>
           <h1>Classmates</h1>
-          <p>Find fellow engineering students by course and section.</p>
+          <p>See students enrolled in your exact course and section.</p>
         </div>
 
         <article class="panel">
@@ -248,9 +358,8 @@
               <option>BS Electrical Engineering</option>
               <option>BS Mechanical Engineering</option>
               <option>BS Civil Engineering</option>
-              <option>Other Engineering Course</option>
-            </select>
-            <input id="studentSection" placeholder="Section (e.g. BSIE 1B)" required />
+              </select>
+            <select id="studentSection" required disabled><option value="">Select your available section</option></select>
             <input id="inviteCode" placeholder="Class invite code (optional)" />
             <button class="btn btn-primary" type="submit">Save Student Profile</button>
           </form>
@@ -259,7 +368,7 @@
 
         <article class="panel">
           <div class="panel-heading">
-            <h2>Student Directory</h2>
+            <h2>My Course and Section Classmates</h2>
             <input id="studentSearch" placeholder="Search students..." />
           </div>
           <div id="studentList" class="student-list">
@@ -273,7 +382,7 @@
         <div class="page-heading">
           <p class="eyebrow">TEST YOUR KNOWLEDGE</p>
           <h1>Quiz Arena</h1>
-          <p>Practice individually or challenge other engineering students.</p>
+          <p>Mostly Focused on 1st-Year General Subjects in Engineering Program. Practice individually or challenge other engineering students.</p>
         </div>
 
         <article class="panel">
@@ -301,11 +410,25 @@
         <article class="panel">
           <h2>Available Subjects</h2>
           <div id="quizSubjects" class="subject-grid">
+            <div class="subject-category-label">Technical &amp; Allied Subjects</div>
             <button class="subject-card" data-subject="Engineering Fundamentals">Engineering Fundamentals</button>
-            <button class="subject-card" data-subject="Mathematics">Mathematics</button>
+            <button class="subject-card" data-subject="Calculus 1">Calculus 1</button>
+            <button class="subject-card" data-subject="Calculus 2">Calculus 2</button>
+            <button class="subject-card" data-subject="Chemistry for Engineers">Chemistry for Engineers</button>
+            <button class="subject-card" data-subject="Physics for Engineers">Physics for Engineers</button>
+            <button class="subject-card" data-subject="Engineering Drawing / CAD">Engineering Drawing / CAD</button>
+            <button class="subject-card" data-subject="Computer Programming">Computer Programming</button>
+            <button class="subject-card" data-subject="Engineering Orientation">Engineering Orientation</button>
             <button class="subject-card" data-subject="Engineering Safety">Engineering Safety</button>
-            <button class="subject-card" data-subject="Physics">Physics</button>
-            <button class="subject-card" data-subject="Programming">Programming</button>
+            <div class="subject-category-label">General Education &amp; Mandated Courses</div>
+            <button class="subject-card" data-subject="Math in the Modern World">Math in the Modern World</button>
+            <button class="subject-card" data-subject="Science, Technology &amp; Society (STS)">Science, Technology &amp; Society (STS)</button>
+            <button class="subject-card" data-subject="Purposive Communication">Purposive Communication</button>
+            <button class="subject-card" data-subject="Understanding the Self">Understanding the Self</button>
+            <button class="subject-card" data-subject="Philippine History">Philippine History</button>
+            <button class="subject-card" data-subject="The Contemporary World">The Contemporary World</button>
+            <button class="subject-card" data-subject="PATHFit 1–2">PATHFit 1–2</button>
+            <button class="subject-card" data-subject="NSTP 1–2 (CWTS, LTS, ROTC)">NSTP 1–2 (CWTS, LTS, ROTC)</button>
           </div>
         </article>
 
@@ -319,22 +442,38 @@
         </article>
       </section>
 
-      <!-- LEADERBOARD -->
-      <section id="leaderboard" class="page">
+      <!-- FOCUS TIMER -->
+      <section id="focus-timer" class="page">
         <div class="page-heading">
-          <p class="eyebrow">CELEBRATE YOUR PROGRESS</p>
-          <h1>Leaderboard</h1>
-          <p>See how students perform in the Quiz Arena.</p>
+          <p class="eyebrow">FOCUS ON YOUR GOALS</p>
+          <h1>Pomodoro Focus Timer</h1>
+          <p>Work in focused sessions, then take a short break to recharge.</p>
         </div>
 
-        <article class="panel">
-          <div class="panel-heading">
-            <h2>Top Students</h2>
-            <span class="tag">ALL ENGINEERING</span>
+        <article class="panel focus-timer-panel">
+          <div class="focus-mode-buttons" role="group" aria-label="Timer mode">
+            <button type="button" class="focus-mode active" data-focus-mode="focus">Focus</button>
+            <button type="button" class="focus-mode" data-focus-mode="short">Short Break</button>
+            <button type="button" class="focus-mode" data-focus-mode="long">Long Break</button>
           </div>
-          <div id="leaderboardList">
-            <p class="muted">No scores yet. Take a quiz to get started!</p>
+          <div class="focus-clock-wrap">
+            <div id="focusClock" class="focus-clock" role="timer" aria-live="off">25:00</div>
+            <p id="focusStatus" class="focus-status">Ready to focus?</p>
           </div>
+          <div class="focus-controls">
+            <button type="button" id="focusStart" class="btn btn-primary">Start</button>
+            <button type="button" id="focusReset" class="btn btn-outline">Reset</button>
+          </div>
+          <div class="focus-settings">
+            <label for="focusMinutes">Focus duration (minutes)</label>
+            <input id="focusMinutes" type="number" min="1" max="180" value="25">
+            <label for="shortBreakMinutes">Short break (minutes)</label>
+            <input id="shortBreakMinutes" type="number" min="1" max="60" value="5">
+            <label for="longBreakMinutes">Long break (minutes)</label>
+            <input id="longBreakMinutes" type="number" min="1" max="90" value="15">
+            <button type="button" id="focusApply" class="btn btn-outline">Apply durations</button>
+          </div>
+          <p class="focus-tip">Tip: Choose one task, silence distractions, and give it your full attention until the timer ends.</p>
         </article>
       </section>
 
@@ -347,9 +486,9 @@
         </div>
 
         <article class="panel">
-          <label for="chatRoom">Choose Chat Room</label>
+          <label for="chatRoom">Choose a group chat</label>
           <select id="chatRoom">
-            <option value="section">My Section</option>
+            <option value="section">My Course &amp; Section Class</option>
             <option value="engineering">All Engineering Students</option>
           </select>
 
