@@ -67,6 +67,20 @@ service cloud.firestore {
 
     // Shared learning resources. The actual files stay in Google Drive;
     // Firestore stores only metadata and the student's share link.
+    function ownsResource() {
+      return signedIn() && (
+        resource.data.get('uid', '') == request.auth.uid
+        || resource.data.get('userId', '') == request.auth.uid
+        || resource.data.get('ownerUid', '') == request.auth.uid
+        || resource.data.get('uploadedByUid', '') == request.auth.uid
+        || resource.data.get('createdByUid', '') == request.auth.uid
+        || (request.auth.token.email != null
+          && resource.data.get('uploaderEmail', '') == request.auth.token.email)
+        || (request.auth.token.email != null
+          && resource.data.get('ownerEmail', '') == request.auth.token.email)
+      );
+    }
+
     match /resources/{resourceId} {
       allow read: if signedIn();
 
@@ -87,12 +101,10 @@ service cloud.firestore {
           || request.resource.data.driveUrl.matches('https://docs[.]google[.]com/.*')
         );
 
-      allow update: if signedIn()
-        && resource.data.uid == request.auth.uid
-        && request.resource.data.uid == resource.data.uid;
+      allow update: if ownsResource()
+        && request.resource.data.uid == request.auth.uid;
 
-      allow delete: if signedIn()
-        && resource.data.uid == request.auth.uid;
+      allow delete: if ownsResource();
     }
 
     // Deny access to everything not explicitly allowed

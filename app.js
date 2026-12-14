@@ -796,6 +796,18 @@ function isGoogleDriveLink(value) {
   }
 }
 
+function isNoteOwner(item) {
+  if (!currentUser) return false;
+  // Support the current uid field and common legacy owner fields so older
+  // Notes entries remain manageable when they contain the uploader's ID.
+  const ownerIds = [item.uid, item.userId, item.ownerUid, item.uploadedByUid, item.createdByUid];
+  if (ownerIds.some((id) => typeof id === "string" && id === currentUser.uid)) return true;
+  const ownerEmails = [item.uploaderEmail, item.ownerEmail, item.email];
+  return Boolean(currentUser.email) && ownerEmails.some((email) =>
+    typeof email === "string" && email.toLowerCase() === currentUser.email.toLowerCase()
+  );
+}
+
 function formatNoteDate(value) {
   if (!value) return "Recently shared";
   const date = typeof value.toDate === "function" ? value.toDate() : new Date(value);
@@ -826,7 +838,7 @@ function renderNotes(items) {
       </div>
       <div class="note-card-actions">
         <a class="btn btn-primary" href="${escapeHTML(item.driveUrl)}" target="_blank" rel="noopener noreferrer">Open file ↗</a>
-        ${item.uid === currentUser?.uid ? `<button class="btn btn-outline note-delete" data-note-id="${escapeHTML(item.id)}" type="button">Delete</button>` : ""}
+        ${isNoteOwner(item) ? `<button class="btn btn-outline note-delete" data-note-id="${escapeHTML(item.id)}" type="button" aria-label="Delete ${escapeHTML(item.title || "shared note")}">Delete</button>` : ""}
       </div>
     </article>`).join("");
 
@@ -874,6 +886,7 @@ $("noteForm")?.addEventListener("submit", async (event) => {
   try {
     await addDoc(collection(db, "resources"), {
       uid: currentUser.uid,
+      uploaderEmail: currentUser.email || "",
       uploaderName: getStudentName(),
       course: studentProfile?.course || "",
       section: getSection(),
