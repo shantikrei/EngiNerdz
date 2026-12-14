@@ -838,13 +838,19 @@ function renderNotes(items) {
       </div>
       <div class="note-card-actions">
         <a class="btn btn-primary" href="${escapeHTML(item.driveUrl)}" target="_blank" rel="noopener noreferrer">Open file ↗</a>
-        ${isNoteOwner(item) ? `<button class="btn btn-outline note-delete" data-note-id="${escapeHTML(item.id)}" type="button" aria-label="Delete ${escapeHTML(item.title || "shared note")}">Delete</button>` : ""}
+        <button class="btn btn-outline note-delete" data-note-id="${escapeHTML(item.id)}" type="button" aria-label="Delete ${escapeHTML(item.title || "shared note")}">Delete</button>
       </div>
     </article>`).join("");
 
   list.querySelectorAll("[data-note-id]").forEach((button) => {
     button.addEventListener("click", async () => {
-      if (!currentUser || !confirm("Delete this shared resource from EngiNerdz? The original Google Drive file will not be deleted.")) return;
+      if (!currentUser) return notify("Please sign in first.");
+      const note = notesCache.find((item) => item.id === button.dataset.noteId);
+      if (!note || !isNoteOwner(note)) {
+        notify("You can only delete notes that you shared. Please sign in with the account that shared this link.");
+        return;
+      }
+      if (!confirm("Delete this shared resource from EngiNerdz? The original Google Drive file will not be deleted.")) return;
       try {
         await deleteDoc(doc(db, "resources", button.dataset.noteId));
         notify("Resource removed from Notes.");
